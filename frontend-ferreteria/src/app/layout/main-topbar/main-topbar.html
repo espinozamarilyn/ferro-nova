@@ -1,0 +1,88 @@
+<header class="main-topbar">
+
+    <div class="topbar-left">
+
+        <p-button
+            icon="pi pi-bars"
+            severity="secondary"
+            [text]="true"
+            class="nav-toggle"
+            ariaLabel="Abrir menú"
+            (onClick)="toggleNav.emit()"
+        />
+
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+
+            @for (crumb of breadcrumb(); track $index) {
+
+                @if (crumb.url && $index < breadcrumb().length - 1) {
+
+                    <a
+                        class="crumb crumb-link"
+                        [routerLink]="crumb.url">
+
+                        {{ crumb.label }}
+
+                    </a>
+
+                } @else {
+
+                    <span
+                        class="crumb"
+                        [class.crumb-active]="$index === breadcrumb().length - 1">
+
+                        {{ crumb.label }}
+
+                    </span>
+
+                }
+
+                @if ($index < breadcrumb().length - 1) {
+                    <i class="pi pi-angle-right crumb-separator"></i>
+                }
+
+            }
+
+        </nav>
+
+    </div>
+
+    <div class="topbar-right">
+
+        <p-button
+            icon="pi pi-bell"
+            severity="secondary"
+            [text]="true"
+            ariaLabel="Notificaciones"
+            (onClick)="notify()"
+        />
+
+        <div class="topbar-separator"></div>
+
+        <p-menu
+            #profileMenu
+            [model]="profileItems"
+            [popup]="true"
+        />
+
+        <button
+            type="button"
+            class="user-trigger"
+            (click)="profileMenu.toggle($event)">
+
+            <p-avatar
+                [label]="initials()"
+                shape="circle"
+            />
+
+            <span class="trigger-name">
+                {{ displayName() }}
+            </span>
+
+            <i class="pi pi-angle-down"></i>
+
+        </button>
+
+    </div>
+
+</header>

@@ -1,0 +1,36 @@
+INTEGRACION DEL CLIENTE OPENAPI EN ANGULAR
+
+Este paquete contiene unicamente los archivos fuente que deben copiarse al proyecto frontend-ferreteria, conservando las rutas y reemplazando los archivos existentes.
+
+ARCHIVOS NUEVOS
+- src/app/api/services/category-api.service.ts
+- src/app/api/services/unit-api.service.ts
+
+ARCHIVOS ACTUALIZADOS
+- src/app/api/services/user-api.service.ts
+- src/app/api/services/brand-api.service.ts
+- src/app/api/models/auth.model.ts
+- src/app/api/models/user.model.ts
+- src/app/security/auth.service.ts
+- src/app/page/users/user-list/user-list.ts
+- src/app/page/users/user-list/user-list.html
+- src/app/page/users/user-form/user-form.ts
+- src/app/app.routes.ts
+
+ARCHIVOS LEGACY QUE DEBEN ELIMINARSE
+- src/app/api/services/auth-api.service.ts
+- src/app/page/auth/initial-admin/initial-admin.ts
+- src/app/page/auth/initial-admin/initial-admin.html
+- src/app/page/auth/initial-admin/initial-admin.css
+
+Motivo: /api/auth/setup y /api/auth/login ya no forman parte del contrato OpenAPI y el inicio de sesion de la aplicacion se realiza mediante Keycloak. La ruta /initial-admin se conserva como redireccion a /login.
+
+IMPORTANTE
+- No reemplazar ni modificar src/app/api-generated: el usuario ya genero esa carpeta desde su backend actualizado.
+- Los cuatro servicios de negocio usan operaciones generadas e invocan Api.invoke(). Se conserva Observable en su interfaz mediante from(), para no cambiar el patron actual de los componentes.
+- La autenticacion Bearer se mantiene mediante includeBearerTokenInterceptor en app.config.ts.
+
+VERIFICACION REALIZADA SOBRE ESTA VERSION
+- TypeScript: tsc -p tsconfig.app.json --noEmit (correcto).
+- Angular template/type compilation: ngc -p tsconfig.app.json (correcto).
+- No se pudo completar ng build en este entorno porque el node_modules del ZIP fue instalado en Windows e incluye esbuild win32-x64; el entorno de revision es Linux. Ejecuta npm run build en tu Windows para la compilacion integral.

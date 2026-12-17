@@ -1,0 +1,206 @@
+
+<div class="page-container">
+
+    <header class="page-header">
+
+        <div>
+            <h1>Gestión de usuarios</h1>
+
+            <p>
+                Administra las cuentas y los permisos
+                de los trabajadores.
+            </p>
+        </div>
+
+        <p-button
+            label="Nuevo usuario"
+            icon="pi pi-user-plus"
+            routerLink="/admin/users/new"
+        />
+
+    </header>
+
+    <section class="list-card">
+
+        <div class="search-container">
+
+            <i class="pi pi-search"></i>
+
+            <input
+                pInputText
+                type="search"
+                placeholder="Buscar por nombre, correo o rol..."
+                [value]="searchTerm"
+                (input)="searchTerm = $any($event.target).value"
+            />
+
+        </div>
+
+        @if (errorMessage) {
+
+            <div class="error-message">
+                <i class="pi pi-exclamation-circle"></i>
+                {{ errorMessage }}
+            </div>
+
+        }
+
+        @if (loading) {
+
+            <div class="loading-message">
+                <i class="pi pi-spin pi-spinner"></i>
+                Cargando usuarios...
+            </div>
+
+        } @else {
+
+            @if (filteredUsers.length > 0) {
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Correo</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Fecha de registro</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @for (
+                                user of filteredUsers;
+                                track user.idUser
+                            ) {
+
+                                <tr>
+
+                                    <td>
+                                        <div class="user-cell">
+
+                                            <div class="avatar">
+                                                {{ (user.firstName ?? '?').charAt(0) }}{{ (user.surName ?? '?').charAt(0) }}
+                                            </div>
+
+                                            <strong>
+                                                {{ user.firstName }}
+                                                {{ user.surName }}
+                                            </strong>
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        {{ user.email }}
+                                    </td>
+
+                                    <td>
+                                        <span class="role-badge">
+                                            {{ user.role }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+
+                                        <span
+                                            class="status-badge"
+                                            [class.active]="user.status"
+                                            [class.inactive]="!user.status">
+
+                                            {{ user.status ? 'Activo' : 'Inactivo' }}
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+                                        {{ user.createdAt | date:'dd/MM/yyyy' }}
+                                    </td>
+
+                                    <td>
+
+                                        <div class="actions">
+
+                                            <a
+                                                class="action-button edit"
+                                                [routerLink]="[
+                                                    '/admin/users',
+                                                    user.idUser,
+                                                    'edit'
+                                                ]"
+                                                title="Editar usuario">
+
+                                                <i class="pi pi-pencil"></i>
+
+                                            </a>
+
+                                            <button
+                                                type="button"
+                                                class="action-button"
+                                                [class.activate]="!user.status"
+                                                [class.deactivate]="user.status"
+                                                [disabled]="isCurrentUser(user) && user.status"
+                                                [title]="user.status ? 'Desactivar usuario' : 'Activar usuario'"
+                                                (click)="changeStatus(user)">
+
+                                                <i
+                                                    [class.pi-lock]="user.status"
+                                                    [class.pi-lock-open]="!user.status"
+                                                    class="pi">
+                                                </i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+
+                    Total de usuarios:
+                    <strong>{{ filteredUsers.length }}</strong>
+
+                </div>
+
+            } @else {
+
+                <div class="empty-state">
+
+                    <i class="pi pi-users"></i>
+
+                    <h3>No se encontraron usuarios</h3>
+
+                    <p>
+                        No existen usuarios que coincidan
+                        con tu búsqueda.
+                    </p>
+
+                </div>
+
+            }
+
+        }
+
+    </section>
+
+    <a routerLink="/admin" class="back-link">
+        <i class="pi pi-arrow-left"></i>
+        Volver al panel principal
+    </a>
+
+</div>

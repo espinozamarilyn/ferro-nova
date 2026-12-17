@@ -1,0 +1,34 @@
+﻿# Configuracion local y credenciales
+api-ferreteria/src/main/resources/application.properties
+**/application-local.properties
+**/.env
+**/.env.*
+!**/.env.example
+**/secrets/
+**/*-secrets.yml
+
+# Archivos generados de Java y Spring Boot
+**/target/
+**/build/
+
+# Angular y Node
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+**/npm-debug.log*
+
+# IDE y sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+# Copias comprimidas locales
+/api-ferreteria.zip
+
+# Copias de respaldo y archivos comprimidos
+**/*.bak
+**/*.zip

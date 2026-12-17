@@ -1,0 +1,209 @@
+
+<div class="page-container">
+
+    <div class="page-header">
+
+        <div>
+            <h1>
+                {{ idUser ? 'Editar usuario' : 'Registrar usuario' }}
+            </h1>
+
+            <p>
+                {{ idUser
+                    ? 'Modifica los datos y el rol del usuario.'
+                    : 'Registra un nuevo trabajador en el sistema.'
+                }}
+            </p>
+        </div>
+
+    </div>
+
+    @if (loadingData) {
+
+        <div class="loading-message">
+            <i class="pi pi-spin pi-spinner"></i>
+            Cargando información del usuario...
+        </div>
+
+    } @else {
+
+        <section class="form-card">
+
+            @if (errorMessage) {
+
+                <div class="error-message">
+
+                    <i class="pi pi-exclamation-circle"></i>
+
+                    {{ errorMessage }}
+
+                </div>
+
+            }
+
+            <form
+                [formGroup]="form"
+                (ngSubmit)="onSubmit()">
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+
+                        <label for="firstName">Nombres *</label>
+
+                        <input
+                            pInputText
+                            id="firstName"
+                            formControlName="firstName"
+                            placeholder="Ingrese los nombres"
+                            class="w-full"
+                        />
+
+                        @if (
+                            form.controls.firstName.touched &&
+                            form.controls.firstName.invalid
+                        ) {
+
+                            <small class="field-error">
+                                El nombre es obligatorio y admite hasta 70 caracteres.
+                            </small>
+
+                        }
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="surName">Apellidos *</label>
+
+                        <input
+                            pInputText
+                            id="surName"
+                            formControlName="surName"
+                            placeholder="Ingrese los apellidos"
+                            class="w-full"
+                        />
+
+                        @if (
+                            form.controls.surName.touched &&
+                            form.controls.surName.invalid
+                        ) {
+
+                            <small class="field-error">
+                                Los apellidos son obligatorios.
+                            </small>
+
+                        }
+
+                    </div>
+
+                    <div class="form-field full-width">
+
+                        <label for="email">Correo electrónico *</label>
+
+                        <input
+                            pInputText
+                            id="email"
+                            type="email"
+                            formControlName="email"
+                            placeholder="usuario@ferreteria.com"
+                            class="w-full"
+                        />
+
+                        @if (
+                            form.controls.email.touched &&
+                            form.controls.email.invalid
+                        ) {
+
+                            <small class="field-error">
+                                Ingresa un correo electrónico válido.
+                            </small>
+
+                        }
+
+                    </div>
+
+                    <div class="form-field full-width">
+
+                        <label for="role">Rol del usuario *</label>
+
+                        <select
+                            id="role"
+                            formControlName="role">
+
+                            @for (role of roles; track role.value) {
+
+                                <option [value]="role.value">
+                                    {{ role.label }}
+                                </option>
+
+                            }
+
+                        </select>
+
+                    </div>
+
+                    @if (!idUser) {
+
+                        <div class="form-field full-width">
+
+                            <label for="password">Contraseña inicial *</label>
+
+                            <input
+                                pInputText
+                                id="password"
+                                type="password"
+                                formControlName="password"
+                                placeholder="Mínimo 8 caracteres"
+                                class="w-full"
+                            />
+
+                            @if (
+                                form.controls.password.touched &&
+                                form.controls.password.invalid
+                            ) {
+
+                                <small class="field-error">
+                                    La contraseña debe tener entre 8 y 72 caracteres.
+                                </small>
+
+                            }
+
+                            <small class="help-text">
+                                El usuario podrá cambiar su contraseña
+                                después de iniciar sesión.
+                            </small>
+
+                        </div>
+
+                    }
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a
+                        routerLink="/admin/users"
+                        class="cancel-button">
+
+                        Cancelar
+
+                    </a>
+
+                    <p-button
+                        type="submit"
+                        [label]="idUser ? 'Guardar cambios' : 'Registrar usuario'"
+                        [icon]="idUser ? 'pi pi-save' : 'pi pi-user-plus'"
+                        [loading]="saving"
+                        [disabled]="saving"
+                    />
+
+                </div>
+
+            </form>
+
+        </section>
+
+    }
+
+</div>

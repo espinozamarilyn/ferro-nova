@@ -1,0 +1,100 @@
+<div class="dashboard-content">
+
+    <section class="welcome-section">
+
+        <div>
+            <h1>
+                ¡Bienvenido, {{ authService.displayName() }}!
+            </h1>
+
+            <p>
+                Sistema de gestión y venta de artículos de ferretería.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="dashboard-cards">
+
+        @if (authService.isAdmin()) {
+
+            <a
+                routerLink="/admin/users"
+                class="dashboard-card">
+
+                <div class="card-icon blue">
+                    <i class="pi pi-users"></i>
+                </div>
+
+                <h3>Gestión de usuarios</h3>
+
+                <p>
+                    Registrar, consultar, editar y administrar
+                    los trabajadores del sistema.
+                </p>
+
+                <span>
+                    Administrar usuarios
+                    <i class="pi pi-arrow-right"></i>
+                </span>
+
+            </a>
+
+        }
+
+        <a
+            routerLink="/admin/password"
+            class="dashboard-card">
+
+            <div class="card-icon orange">
+                <i class="pi pi-lock"></i>
+            </div>
+
+            <h3>Cambiar contraseña</h3>
+
+            <p>
+                Accede a la opción para administrar
+                la contraseña de tu cuenta.
+            </p>
+
+            <span>
+                Cambiar contraseña
+                <i class="pi pi-arrow-right"></i>
+            </span>
+
+        </a>
+
+    </section>
+
+    <section class="account-section">
+
+        <h2>Información de la cuenta</h2>
+
+        <div class="account-information">
+
+            <div>
+                <span>Nombre completo</span>
+                <strong>
+                    {{ authService.displayName() }}
+                </strong>
+            </div>
+
+            <div>
+                <span>Correo electrónico</span>
+                <strong>
+                    {{ authService.user()?.email }}
+                </strong>
+            </div>
+
+            <div>
+                <span>Rol</span>
+                <strong class="role">
+                    {{ authService.user()?.role }}
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>

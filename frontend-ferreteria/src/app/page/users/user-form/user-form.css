@@ -1,0 +1,144 @@
+
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+.page-container {
+    max-width: 950px;
+    margin: auto;
+    padding: 2rem;
+}
+
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    color: #0f172a;
+    font-size: 1.8rem;
+    margin: 0 0 0.5rem;
+}
+
+.page-header p {
+    color: #64748b;
+    margin: 0;
+}
+
+.form-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.form-field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+}
+
+.form-field select {
+    padding: 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    color: #334155;
+    outline: none;
+}
+
+.form-field select:focus {
+    border-color: #2563eb;
+}
+
+.field-error {
+    color: #dc2626;
+    font-size: 0.8rem;
+}
+
+.help-text {
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.cancel-button {
+    padding: 0.75rem 1.2rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    color: #475569;
+    text-decoration: none;
+}
+
+.error-message {
+    padding: 1rem;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.loading-message {
+    padding: 3rem;
+    text-align: center;
+    color: #64748b;
+}
+
+@media(max-width: 650px) {
+
+    .page-container {
+        padding: 1rem;
+    }
+
+    .form-card {
+        padding: 1.2rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .cancel-button {
+        text-align: center;
+    }
+
+}

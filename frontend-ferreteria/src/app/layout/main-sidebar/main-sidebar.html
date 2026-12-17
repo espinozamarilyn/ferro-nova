@@ -1,0 +1,89 @@
+<div class="sidebar-inner">
+
+    <div class="sidebar-brand">
+
+        <span class="brand-mark">
+            F
+        </span>
+
+        <div class="brand-text">
+
+            <span class="brand-name">
+                FERRETERÍA
+            </span>
+
+            <span class="brand-sub">
+                Sistema de gestión
+            </span>
+
+        </div>
+
+        <button
+            type="button"
+            class="nav-close"
+            aria-label="Cerrar menú"
+            (click)="navigate.emit()">
+
+            <i class="pi pi-times"></i>
+
+        </button>
+
+    </div>
+
+    <nav class="sidebar-nav">
+
+        @for (group of groups(); track group.header) {
+
+            <div class="nav-group">
+
+                <span class="nav-header">
+                    {{ group.header }}
+                </span>
+
+                @for (item of group.items; track item.route) {
+
+                    <a
+                        class="nav-item"
+                        [class.nav-item-active]="isActive(item)"
+                        [routerLink]="item.route"
+                        (click)="onItemClick()">
+
+                        <i [class]="item.icon"></i>
+
+                        <span>
+                            {{ item.label }}
+                        </span>
+
+                    </a>
+
+                }
+
+            </div>
+
+        }
+
+    </nav>
+
+    <div class="sidebar-user">
+
+        <p-avatar
+            [label]="initials()"
+            shape="circle"
+            styleClass="user-avatar"
+        />
+
+        <div class="user-meta">
+
+            <span class="user-name">
+                {{ displayName() || 'Usuario' }}
+            </span>
+
+            <span class="user-role">
+                {{ roleLabel() }}
+            </span>
+
+        </div>
+
+    </div>
+
+</div>

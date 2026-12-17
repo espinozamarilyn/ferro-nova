@@ -1,0 +1,270 @@
+<div class="sales-page">
+
+    <header class="store-header">
+        <a class="brand" routerLink="/admin">
+            <span class="brand-mark">FN</span>
+            <span class="brand-name">
+                <strong>FerroNova</strong>
+                <small>Todo para tus proyectos</small>
+            </span>
+        </a>
+
+        <div class="header-search">
+            <i class="pi pi-search"></i>
+            <input
+                type="search"
+                placeholder="¿Qué producto estás buscando?"
+                [ngModel]="searchTerm()"
+                (ngModelChange)="searchTerm.set($event)"
+            />
+            <span class="search-shortcut">Buscar</span>
+        </div>
+
+        <div class="header-actions">
+            <div class="seller-label">
+                <i class="pi pi-user"></i>
+                <span>Punto de venta</span>
+            </div>
+            <div class="header-cart">
+                <i class="pi pi-shopping-cart"></i>
+                <span>{{ cartCount() }}</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-eyebrow">FERRENOVA · FERRETERÍA</span>
+            <h1>Todo para construir.<br /><span>Todo para crear.</span></h1>
+            <p>
+                Encuentra herramientas, materiales y accesorios
+                para cada proyecto.
+            </p>
+            <a class="hero-link" href="#catalogo">
+                Explorar productos
+                <i class="pi pi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="hero-decoration" aria-hidden="true">
+            <div class="hero-circle circle-one"></div>
+            <div class="hero-circle circle-two"></div>
+            <i class="pi pi-wrench hero-tool tool-one"></i>
+            <i class="pi pi-hammer hero-tool tool-two"></i>
+            <span class="hero-decoration-text">CALIDAD · CONFIANZA · SOLUCIONES</span>
+        </div>
+    </section>
+
+    <main class="store-content" id="catalogo">
+
+        <section class="catalog-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">NUESTRO CATÁLOGO</span>
+                    <h2>Encuentra lo que necesitas</h2>
+                    <p>Productos disponibles para tu venta.</p>
+                </div>
+
+                <button class="refresh-button" type="button" (click)="loadProducts()">
+                    <i class="pi pi-refresh"></i>
+                    Actualizar
+                </button>
+            </div>
+
+            @if (notice()) {
+                <div class="notice" [class.notice-error]="noticeType() === 'error'"
+                    [class.notice-success]="noticeType() === 'success'">
+                    <i [class]="noticeType() === 'error' ? 'pi pi-exclamation-circle' :
+                        noticeType() === 'success' ? 'pi pi-check-circle' : 'pi pi-info-circle'"></i>
+                    {{ notice() }}
+                </div>
+            }
+
+            <div class="category-filters">
+                @for (category of categories(); track category) {
+                    <button
+                        type="button"
+                        class="category-button"
+                        [class.category-active]="selectedCategory() === category"
+                        (click)="selectedCategory.set(category)">
+                        {{ category }}
+                    </button>
+                }
+            </div>
+
+            @if (loading()) {
+                <div class="loading-state">
+                    <i class="pi pi-spin pi-spinner"></i>
+                    <span>Cargando productos...</span>
+                </div>
+            } @else if (filteredProducts().length === 0) {
+                <div class="empty-products">
+                    <i class="pi pi-box"></i>
+                    <h3>No encontramos productos</h3>
+                    <p>Prueba con otra búsqueda o selecciona otra categoría.</p>
+                </div>
+            } @else {
+                <div class="product-grid">
+                    @for (product of filteredProducts(); track product.idProduct) {
+                        <article class="product-card">
+
+                            <div class="product-visual">
+                                <span class="product-code">{{ product.code }}</span>
+                                <i class="pi pi-box product-icon"></i>
+                                <span class="stock-label"
+                                    [class.stock-empty]="getStock(product) <= 0">
+                                    {{ getStock(product) > 0 ? 'Disponible' : 'Agotado' }}
+                                </span>
+                            </div>
+
+                            <div class="product-info">
+                                <span class="product-category">
+                                    {{ product.categoryName || 'Ferretería' }}
+                                </span>
+                                <h3>{{ product.name }}</h3>
+                                <p class="product-reference">
+                                    Código: {{ product.code }}
+                                </p>
+
+                                <div class="product-bottom">
+                                    <div class="product-price">
+                                        <span>Precio de venta</span>
+                                        <strong>S/ {{ getPrice(product) | number:'1.2-2' }}</strong>
+                                    </div>
+
+                                    <button
+                                        class="add-button"
+                                        type="button"
+                                        [disabled]="getStock(product) <= 0"
+                                        title="Agregar al carrito"
+                                        (click)="addToCart(product)">
+                                        <i class="pi pi-plus"></i>
+                                    </button>
+                                </div>
+
+                                <div class="product-stock">
+                                    <i class="pi pi-box"></i>
+                                    Stock: {{ getStock(product) }}
+                                    {{ product.unitAbbreviation || 'unidades' }}
+                                </div>
+                            </div>
+
+                        </article>
+                    }
+                </div>
+            }
+
+        </section>
+
+        <aside class="cart-panel">
+            <div class="cart-heading">
+                <div>
+                    <span class="section-eyebrow">TU PEDIDO</span>
+                    <h2>Carrito de venta</h2>
+                </div>
+                <span class="cart-counter">{{ cartCount() }}</span>
+            </div>
+
+            @if (cart().length === 0) {
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">
+                        <i class="pi pi-shopping-cart"></i>
+                    </div>
+                    <h3>Tu carrito está vacío</h3>
+                    <p>Agrega productos del catálogo para comenzar una venta.</p>
+                </div>
+            } @else {
+                <div class="cart-items">
+                    @for (item of cart(); track item.product.idProduct) {
+                        <div class="cart-item">
+                            <div class="cart-item-icon">
+                                <i class="pi pi-box"></i>
+                            </div>
+
+                            <div class="cart-item-info">
+                                <strong>{{ item.product.name }}</strong>
+                                <span>
+                                    S/ {{ getPrice(item.product) | number:'1.2-2' }} c/u
+                                </span>
+
+                                <div class="quantity-control">
+                                    <button type="button"
+                                        (click)="setQuantity(item.product, item.quantity - 1)">
+                                        <i class="pi pi-minus"></i>
+                                    </button>
+
+                                    <input
+                                        type="number"
+                                        min="1"
+                                        [max]="getStock(item.product)"
+                                        [ngModel]="item.quantity"
+                                        (ngModelChange)="setQuantity(item.product, $event)"
+                                    />
+
+                                    <button type="button"
+                                        [disabled]="item.quantity >= getStock(item.product)"
+                                        (click)="setQuantity(item.product, item.quantity + 1)">
+                                        <i class="pi pi-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="cart-item-end">
+                                <strong>
+                                    S/ {{ getPrice(item.product) * item.quantity | number:'1.2-2' }}
+                                </strong>
+                                <button class="remove-button" type="button"
+                                    title="Quitar producto"
+                                    (click)="removeFromCart(item.product.idProduct)">
+                                    <i class="pi pi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            <div class="cart-summary">
+                <div class="payment-field">
+                    <label for="paymentMethod">Método de pago</label>
+                    <select
+                        id="paymentMethod"
+                        [ngModel]="paymentMethod()"
+                        (ngModelChange)="paymentMethod.set($event)">
+                        <option value="EFECTIVO">Efectivo</option>
+                        <option value="TARJETA">Tarjeta</option>
+                        <option value="TRANSFERENCIA">Transferencia</option>
+                    </select>
+                </div>
+
+                <div class="total-row">
+                    <span>Total de la venta</span>
+                    <strong>S/ {{ cartTotal() | number:'1.2-2' }}</strong>
+                </div>
+
+                <button class="checkout-button" type="button" disabled>
+                    Confirmar venta
+                    <i class="pi pi-arrow-right"></i>
+                </button>
+
+                <p class="checkout-note">
+                    La confirmación se habilitará al conectar el catálogo con el servicio de ventas.
+                </p>
+
+                @if (cart().length > 0) {
+                    <button class="clear-cart-button" type="button" (click)="clearCart()">
+                        Vaciar carrito
+                    </button>
+                }
+            </div>
+
+        </aside>
+    </main>
+
+    <footer class="store-footer">
+        <strong>FerroNova</strong>
+        <span>Todo para tus proyectos.</span>
+    </footer>
+
+</div>

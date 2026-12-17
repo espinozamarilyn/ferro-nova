@@ -1,0 +1,32 @@
+<div
+    class="main-shell"
+    [class.main-shell-nav-open]="mobileNavVisible()">
+
+    <aside class="main-aside">
+
+        <app-main-sidebar
+            (navigate)="closeMobileNav()"
+        />
+
+    </aside>
+
+    <div class="main-column">
+
+        <app-main-topbar
+            (toggleNav)="toggleNav()"
+            (logoutRequest)="logout()"
+        />
+
+        <main class="main-content">
+
+            <div class="main-content-inner">
+
+                <router-outlet />
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
