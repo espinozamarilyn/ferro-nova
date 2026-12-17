@@ -104,7 +104,7 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(
-            List.of("http://localhost:4200")
+            java.util.Arrays.stream(System.getenv().getOrDefault("APP_CORS_ALLOWED_ORIGINS", "http://localhost:4200").split(",")).map(String::trim).filter(origin -> !origin.isBlank()).toList()
         );
 
         config.setAllowedMethods(

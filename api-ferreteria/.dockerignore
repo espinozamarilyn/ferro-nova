@@ -1,0 +1,9 @@
+﻿target/
+.git/
+.idea/
+.vscode/
+*.log
+*.bak
+*.zip
+application.properties
+application-local.properties
